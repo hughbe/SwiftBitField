@@ -283,12 +283,9 @@ final class BitFieldTests: XCTestCase {
         }
     }
 
-    static var allTests = [
-        ("testConstructor", testConstructor),
-        ("testSubscriptGet", testSubscriptGet),
-        ("testSubscriptSet", testSubscriptSet),
-        ("testGetBit", testGetBit),
-        ("testSetBit", testSetBit),
-        ("testGetBits", testGetBits),
-    ]
+    /// A bit field over a standard integer is Sendable, so it can be shared between tasks. This doesn't compile if it isn't.
+    func testSendable() {
+        func requireSendable<Value: Sendable>(_ value: Value) -> Value { value }
+        XCTAssertTrue(requireSendable(BitField<UInt16>(rawValue: 0b1000_0000_0000_0001)).getBit(15))
+    }
 }
