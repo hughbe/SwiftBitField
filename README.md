@@ -4,13 +4,18 @@ Package for defining bit fields in Swift.
 
 ## Usage
 
-In `package.swift` add the following line of code under the `dependencies` section
+Add SwiftBitField to your `Package.swift`:
 
 ```swift
-.package(name: "BitField", url: "https://github.com/hughbe/SwiftBitField", from: "1.0.0")
+dependencies: [
+    .package(url: "https://github.com/hughbe/SwiftBitField", from: "1.0.2"),
+],
+targets: [
+    .target(name: "MyTarget", dependencies: [.product(name: "BitField", package: "SwiftBitField")]),
+]
 ```
 
-To use the library in your library, `import BitField`.
+Then `import BitField`. It needs Swift 5.9 or later, and builds in the Swift 6 language mode with Swift 6.
 
 ## Example
 
